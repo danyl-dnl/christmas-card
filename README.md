@@ -9,6 +9,11 @@ A frontend-only Christmas greeting card maker built with React, Vite and plain C
 - Editable recipient, greeting and sender
 - Toggleable tree, stars, snowflakes, Santa and gifts
 - CSS falling snow and an instant, responsive card preview
+- High resolution PNG downloads of the card using html-to-image
+- Five ready-made greetings that remain editable
+- Elegant, handwritten and modern card fonts
+
+Use **Download Card** to save the current preview as a PNG. Choose a greeting or font in the card settings to update the preview immediately.
 
 ## Run locally
 

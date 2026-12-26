@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -14,6 +14,20 @@ const decorations = [
   { key: 'snow', label: 'Snowflakes', emoji: '❄️' },
   { key: 'santa', label: 'Santa', emoji: '🎅' },
   { key: 'gifts', label: 'Gifts', emoji: '🎁' },
+];
+
+const greetings = [
+  'Merry Christmas and a Happy New Year!',
+  'Wishing you peace, joy and happiness this Christmas.',
+  'May your Christmas be filled with warmth and wonder.',
+  'Sending festive cheer to you and your loved ones.',
+  'Wishing you a season of love and a bright New Year!',
+];
+
+const fontStyles = [
+  { value: 'elegant', label: 'Elegant' },
+  { value: 'handwritten', label: 'Handwritten' },
+  { value: 'modern', label: 'Modern' },
 ];
 
 function GiftIcon() {
@@ -48,12 +62,24 @@ function Star({ x, y, size = 1 }) {
 function Tree() {
   return (
     <g transform="translate(83 8)">
+      <defs>
+        <linearGradient id="tree-shade" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#408e63" />
+          <stop offset=".48" stopColor="#176c47" />
+          <stop offset="1" stopColor="#103f32" />
+        </linearGradient>
+        <radialGradient id="ornament-shade" cx=".3" cy=".25">
+          <stop stopColor="#fff1bc" />
+          <stop offset=".3" stopColor="#e8b450" />
+          <stop offset="1" stopColor="#a26725" />
+        </radialGradient>
+      </defs>
       <rect x="41" y="115" width="16" height="28" rx="3" fill="#79452d" />
-      <path d="M49 13 20 59 32 56 10 88 23 86 0 119 Q49 134 98 119 L75 86 88 88 66 56 78 59Z" fill="#14744c" stroke="#104d36" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M49 13 20 59 32 56 10 88 23 86 0 119 Q49 134 98 119 L75 86 88 88 66 56 78 59Z" fill="url(#tree-shade)" stroke="#104d36" strokeWidth="2" strokeLinejoin="round" />
       <path d="M20 59 32 56 49 29 65 56 78 59 49 13Z M10 88 23 86 36 68 49 53 62 72 75 86 88 88 66 56 49 40Z" fill="#24915c" />
       <path d="M22 72 Q48 87 76 74 M12 99 Q47 116 87 99" fill="none" stroke="#e6b750" strokeWidth="3" strokeLinecap="round" />
       {[[40,48],[57,63],[30,82],[67,94],[39,105],[79,112],[20,111]].map(([x,y], i) =>
-        <circle key={i} cx={x} cy={y} r="4" fill={i % 2 ? '#f5c45c' : '#e95d56'} stroke="#fff0ba" strokeWidth="0.8" />
+        <circle key={i} className="tree-light" style={{ animationDelay: `-${i * 0.47}s` }} cx={x} cy={y} r="4" fill={i % 2 ? 'url(#ornament-shade)' : '#e95d56'} stroke="#fff0ba" strokeWidth="0.8" />
       )}
       <Star x={49} y={11} size={0.9} />
     </g>
@@ -109,15 +135,21 @@ function CardArtwork({ enabled }) {
       {enabled.snow && (
         <div className="snowfall" aria-hidden="true">
           {Array.from({ length: 22 }, (_, i) => (
-            <span key={i} style={{ '--x': `${(i * 37 + 7) % 100}%`, '--delay': `-${(i * 0.71) % 9}s`, '--duration': `${6 + (i % 5)}s`, '--size': `${10 + (i % 4) * 3}px` }}>{i % 3 === 0 ? '❄' : '•'}</span>
+            <span key={i} style={{ '--x': `${(i * 37 + 7) % 100}%`, '--delay': `-${(i * 0.71) % 9}s`, '--duration': `${6 + (i % 5)}s`, '--size': `${8 + (i % 4) * 3}px`, '--blur': `${i % 4 === 0 ? 1 : 0}px`, '--drift': `${-12 - (i % 5) * 8}px` }}>{i % 3 === 0 ? '❄' : '•'}</span>
           ))}
         </div>
       )}
       <svg className="ground-art" viewBox="0 0 700 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="snow-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#f8fcff" />
+            <stop offset="1" stopColor="#dce9f0" />
+          </linearGradient>
+        </defs>
         <path d="M0 130 Q90 103 175 130 T350 129 T520 120 T700 125 V190 H0Z" fill="#cce3eb" />
         {enabled.tree && <Tree />}
         {enabled.gifts && <Presents />}
-        <path d="M0 151 Q90 137 182 156 T365 153 T540 149 T700 142 V190 H0Z" fill="#edf7f8" />
+        <path d="M0 151 Q90 137 182 156 T365 153 T540 149 T700 142 V190 H0Z" fill="url(#snow-shade)" />
         <path d="M0 171 Q110 149 235 173 T475 168 T700 165 V190 H0Z" fill="#fffaf0" />
         <path d="M34 162 Q62 156 87 159 M280 166 Q310 160 339 163 M550 160 Q581 154 611 157" fill="none" stroke="#c2dce4" strokeWidth="2" strokeLinecap="round" />
       </svg>
@@ -126,11 +158,15 @@ function CardArtwork({ enabled }) {
 }
 
 function App() {
+  const cardRef = useRef(null);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
   const [template, setTemplate] = useState(0);
   const [background, setBackground] = useState(templates[0].background);
   const [text, setText] = useState(templates[0].text);
   const [recipient, setRecipient] = useState('Dear Friend');
-  const [message, setMessage] = useState('Merry Christmas and a Happy New Year!');
+  const [message, setMessage] = useState(greetings[0]);
+  const [fontStyle, setFontStyle] = useState('elegant');
   const [sender, setSender] = useState('Alex');
   const [enabled, setEnabled] = useState({ tree: true, stars: true, snow: true, santa: true, gifts: true });
 
@@ -138,6 +174,25 @@ function App() {
     setTemplate(index);
     setBackground(templates[index].background);
     setText(templates[index].text);
+  }
+
+  async function downloadCard() {
+    if (!cardRef.current || downloading) return;
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      await document.fonts.ready;
+      const { toPng } = await import('html-to-image');
+      const url = await toPng(cardRef.current, { pixelRatio: 3 });
+      const link = document.createElement('a');
+      link.download = 'christmas-card.png';
+      link.href = url;
+      link.click();
+    } catch {
+      setDownloadError('Could not download the card. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
   }
 
   return (
@@ -180,8 +235,19 @@ function App() {
               <h3>Card text</h3>
               <div className="text-fields">
                 <label>Recipient name<input value={recipient} onChange={e => setRecipient(e.target.value)} /></label>
+                <label>Ready-made greeting
+                  <select value={greetings.includes(message) ? greetings.indexOf(message) : ''} onChange={e => setMessage(greetings[Number(e.target.value)])}>
+                    <option value="" disabled>Custom greeting</option>
+                    {greetings.map((greeting, index) => <option key={greeting} value={index}>{greeting}</option>)}
+                  </select>
+                </label>
                 <label>Greeting message<textarea rows="3" value={message} onChange={e => setMessage(e.target.value)} /></label>
                 <label>Sender name<input value={sender} onChange={e => setSender(e.target.value)} /></label>
+                <label>Card font
+                  <select value={fontStyle} onChange={e => setFontStyle(e.target.value)}>
+                    {fontStyles.map(font => <option key={font.value} value={font.value}>{font.label}</option>)}
+                  </select>
+                </label>
               </div>
             </section>
             <section className="control-section">
@@ -197,10 +263,19 @@ function App() {
             </section>
           </aside>
           <section className="preview" aria-label="Live card preview">
-            <div className="preview-heading"><h2>Card preview</h2><span className="live"><i /> Live preview</span></div>
+            <div className="preview-heading">
+              <h2>Card preview</h2>
+              <div className="preview-actions">
+                <span className="live"><i /> Live preview</span>
+                <button className="primary-button" type="button" onClick={downloadCard} disabled={downloading}>
+                  {downloading ? 'Downloading…' : 'Download Card'}
+                </button>
+              </div>
+            </div>
+            {downloadError && <p className="download-error" role="alert">{downloadError}</p>}
             <div className="preview-stage">
-              <div className="card-rim">
-              <div className="card" style={{ backgroundColor: background, color: text }}>
+              <div className="card-rim" ref={cardRef}>
+              <div className={`card font-${fontStyle}`} style={{ backgroundColor: background, color: text }}>
                 <div className="card-frame" aria-hidden="true" />
                 <CardArtwork enabled={enabled} />
                 <div className="card-copy">
