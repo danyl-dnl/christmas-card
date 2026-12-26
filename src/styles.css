@@ -6,7 +6,7 @@
   --line: #dce2dd;
   --red: #c62828;
   --gold: #d4af37;
-  font-family: 'Inter', sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -43,11 +43,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   color: white;
 }
 .brand-icon svg { width: 100%; }
-.header-inner h1, .controls h2, .preview-heading h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  color: var(--green);
+.header-inner h1, .controls h2, .preview-heading h2 { color: var(--green); }
+.header-inner h1 {
+  font-family: 'Mountains of Christmas', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1;
 }
-.header-inner h1 { font-size: clamp(23px, 2.5vw, 31px); line-height: 1.15; letter-spacing: -.035em; }
 .header-inner p { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
 .workspace { max-width: 1220px; margin: auto; padding: 25px 32px 48px; }
@@ -147,9 +149,7 @@ input[type='color']::-moz-color-swatch { border: 0; border-radius: 5px; }
 .preview-heading { margin-bottom: 13px; }
 .preview-stage { max-width: 760px; }
 .card-rim {
-  padding: 3px;
   border-radius: 15px;
-  background: linear-gradient(125deg, #9d7629, #e6c970 18%, #fff1b9 30%, #b98d34 47%, #e8c989 65%, #a77c28 85%, #f6dd91);
   box-shadow: 0 3px 7px #25332e18, 0 12px 26px #25332e12;
 }
 .card {
@@ -161,7 +161,6 @@ input[type='color']::-moz-color-swatch { border: 0; border-radius: 5px; }
   aspect-ratio: 700 / 420;
   background-image: radial-gradient(ellipse at 50% 10%, #ffffff17, transparent 65%);
 }
-.card-frame { position: absolute; inset: 8px; border: 1px solid #f4d78880; border-radius: 7px; pointer-events: none; z-index: 2; }
 .card::after {
   content: '';
   position: absolute;
@@ -170,27 +169,27 @@ input[type='color']::-moz-color-swatch { border: 0; border-radius: 5px; }
   opacity: .1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
-.card-copy { position: relative; z-index: 3; width: 70%; margin: 0 auto; text-align: center; padding: 5% 0 22%; overflow-wrap: anywhere; }
-.card-kicker { font-size: clamp(7px, 1.55cqw, 12px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 3%; }
-.recipient, .sender { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 600; line-height: 1.15; }
-.recipient { font-size: clamp(16px, 4.5cqw, 36px); margin-bottom: 2%; }
-.greeting { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(16px, 5cqw, 38px); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; white-space: pre-wrap; }
-.sender { font-size: clamp(14px, 3.3cqw, 27px); margin-top: 3%; }
+.card-copy { position: relative; z-index: 3; width: 68%; margin: 0 auto; text-align: center; padding: 9% 0 24%; overflow-wrap: anywhere; }
+.recipient, .sender { font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 600; line-height: 1.25; }
+.recipient { font-size: clamp(15px, 3.7cqw, 30px); margin-bottom: 5%; }
+.greeting { font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: clamp(15px, 4.1cqw, 32px); line-height: 1.35; letter-spacing: -.025em; text-wrap: balance; white-space: pre-wrap; }
+.sender { font-size: clamp(13px, 2.8cqw, 23px); margin-top: 5%; }
 .font-handwritten .recipient, .font-handwritten .greeting, .font-handwritten .sender { font-family: 'Great Vibes', cursive; font-style: normal; font-weight: 400; letter-spacing: normal; }
-.font-modern .recipient, .font-modern .greeting, .font-modern .sender { font-family: 'Inter', sans-serif; font-style: normal; font-weight: 700; }
+.font-modern .recipient, .font-modern .greeting, .font-modern .sender { font-family: system-ui, sans-serif; font-style: normal; font-weight: 600; }
 .card-stars, .snowfall { position: absolute; inset: 0 0 34%; pointer-events: none; }
-.card-stars img { position: absolute; top: 5%; width: 8%; height: auto; }
-.card-stars img:first-child { left: 4%; }
-.card-stars img:last-child { right: 4%; top: 12%; width: 6%; }
+.card-stars img { position: absolute; top: 8%; width: 5%; height: auto; }
+.card-stars img:first-child { left: 5%; }
+.card-stars img:last-child { right: 5%; top: 13%; width: 4%; }
 .snowfall { inset: 0 0 55%; overflow: hidden; }
-.snowfall img {
+.snowfall span {
   position: absolute;
   top: -12%;
   left: var(--x);
   width: var(--size);
-  height: auto;
-  opacity: .55;
-  filter: brightness(0) invert(1) blur(var(--blur));
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: .5;
   animation: fall var(--duration) var(--delay) linear infinite;
 }
 @keyframes fall {
@@ -229,10 +228,9 @@ input[type='color']::-moz-color-swatch { border: 0; border-radius: 5px; }
 @media (max-width: 420px) {
   .workspace { padding: 16px 14px 32px; }
   .header-inner { padding: 12px 14px; }
-  .card-frame { inset: 5px; }
   .card-copy { width: 72%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .snowfall img { animation: none !important; top: 40%; }
+  .snowfall span { animation: none !important; top: 40%; }
 }

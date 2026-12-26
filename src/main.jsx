@@ -1,9 +1,14 @@
 import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/mountains-of-christmas/latin-700.css';
+import '@fontsource/lora/latin-400.css';
+import '@fontsource/lora/latin-600.css';
+import '@fontsource/lora/latin-600-italic.css';
+import '@fontsource/great-vibes/latin-400.css';
 import './styles.css';
 
 const templates = [
-  { name: 'Classic Red', background: '#C62828', text: '#FFF6EC' },
+  { name: 'Classic Red', background: '#B3232C', text: '#FFF6EC' },
   { name: 'Snowy Blue', background: '#CFE0EE', text: '#1E2A44' },
   { name: 'Forest Green', background: '#2E7D32', text: '#F6F1E7' },
 ];
@@ -75,11 +80,11 @@ function CardArtwork({ enabled }) {
         <img src={artwork('star')} alt="" /><img src={artwork('star')} alt="" />
       </div>}
       {enabled.snow && <div className="snowfall" aria-hidden="true">
-        {Array.from({ length: 16 }, (_, i) => (
-          <img key={i} src={artwork('snowflake')} alt="" style={{
-            '--x': i % 2 ? `${87 + (i * 7) % 11}%` : `${2 + (i * 7) % 11}%`,
+        {Array.from({ length: 6 }, (_, i) => (
+          <span key={i} style={{
+            '--x': i % 2 ? `${90 + (i * 7) % 6}%` : `${5 + (i * 7) % 6}%`,
             '--delay': `-${(i * .71) % 9}s`, '--duration': `${6 + i % 5}s`,
-            '--size': `${5 + i % 4 * 3}px`, '--blur': `${i % 4 === 0 ? 1 : 0}px`,
+            '--size': `${3 + i % 3}px`,
             '--drift': `${-4 - i % 4 * 2}px`,
           }} />
         ))}
@@ -207,10 +212,8 @@ function App() {
             <div className="preview-stage">
               <div className="card-rim" ref={cardRef}>
               <div className={`card font-${fontStyle}`} style={{ backgroundColor: background, color: text }}>
-                <div className="card-frame" aria-hidden="true" />
                 <CardArtwork enabled={enabled} />
                 <div className="card-copy">
-                  <div className="card-kicker">Christmas greetings</div>
                   {recipient && <p className="recipient">{recipient}</p>}
                   <h2 className="greeting">{message}</h2>
                   {sender && <p className="sender">With love, {sender}</p>}
