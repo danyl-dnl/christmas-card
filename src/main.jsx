@@ -3,9 +3,9 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const templates = [
-  { name: 'Classic Red', background: '#a1263c', text: '#fff1d5' },
-  { name: 'Snowy Blue', background: '#245b83', text: '#f0f7ff' },
-  { name: 'Forest Green', background: '#215b44', text: '#fff1d5' },
+  { name: 'Classic Red', background: '#8E3B46', text: '#FFF6EC' },
+  { name: 'Snowy Blue', background: '#CFE0EE', text: '#1E2A44' },
+  { name: 'Forest Green', background: '#2F5D50', text: '#F6F1E7' },
 ];
 
 const decorations = [
