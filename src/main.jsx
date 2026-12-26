@@ -3,17 +3,17 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const templates = [
-  { name: 'Classic Red', background: '#8E3B46', text: '#FFF6EC' },
+  { name: 'Classic Red', background: '#C62828', text: '#FFF6EC' },
   { name: 'Snowy Blue', background: '#CFE0EE', text: '#1E2A44' },
-  { name: 'Forest Green', background: '#2F5D50', text: '#F6F1E7' },
+  { name: 'Forest Green', background: '#2E7D32', text: '#F6F1E7' },
 ];
 
 const decorations = [
-  { key: 'tree', label: 'Christmas tree', emoji: '🎄' },
-  { key: 'stars', label: 'Stars', emoji: '⭐' },
-  { key: 'snow', label: 'Snowflakes', emoji: '❄️' },
-  { key: 'santa', label: 'Santa', emoji: '🎅' },
-  { key: 'gifts', label: 'Gifts', emoji: '🎁' },
+  { key: 'tree', label: 'Christmas tree' },
+  { key: 'stars', label: 'Stars' },
+  { key: 'snow', label: 'Snowflakes' },
+  { key: 'santa', label: 'Santa' },
+  { key: 'gifts', label: 'Gifts' },
 ];
 
 const greetings = [
@@ -55,104 +55,48 @@ function TemplateArt({ colour }) {
   );
 }
 
-function Star({ x, y, size = 1 }) {
-  return <path transform={`translate(${x} ${y}) scale(${size})`} d="M0 -12 3.5 -4 12 -3 5.5 3 7.5 12 0 7 -7.5 12 -5.5 3 -12 -3 -3.5 -4Z" fill="#f6c85f" stroke="#ffe6a0" strokeWidth="1.2" strokeLinejoin="round" />;
-}
+const artwork = (name) => `${import.meta.env.BASE_URL}artwork/${name}.png`;
 
-function Tree() {
-  return (
-    <g transform="translate(83 8)">
-      <defs>
-        <linearGradient id="tree-shade" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#408e63" />
-          <stop offset=".48" stopColor="#176c47" />
-          <stop offset="1" stopColor="#103f32" />
-        </linearGradient>
-        <radialGradient id="ornament-shade" cx=".3" cy=".25">
-          <stop stopColor="#fff1bc" />
-          <stop offset=".3" stopColor="#e8b450" />
-          <stop offset="1" stopColor="#a26725" />
-        </radialGradient>
-      </defs>
-      <rect x="41" y="115" width="16" height="28" rx="3" fill="#79452d" />
-      <path d="M49 13 20 59 32 56 10 88 23 86 0 119 Q49 134 98 119 L75 86 88 88 66 56 78 59Z" fill="url(#tree-shade)" stroke="#104d36" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M20 59 32 56 49 29 65 56 78 59 49 13Z M10 88 23 86 36 68 49 53 62 72 75 86 88 88 66 56 49 40Z" fill="#24915c" />
-      <path d="M22 72 Q48 87 76 74 M12 99 Q47 116 87 99" fill="none" stroke="#e6b750" strokeWidth="3" strokeLinecap="round" />
-      {[[40,48],[57,63],[30,82],[67,94],[39,105],[79,112],[20,111]].map(([x,y], i) =>
-        <circle key={i} className="tree-light" style={{ animationDelay: `-${i * 0.47}s` }} cx={x} cy={y} r="4" fill={i % 2 ? 'url(#ornament-shade)' : '#e95d56'} stroke="#fff0ba" strokeWidth="0.8" />
-      )}
-      <Star x={49} y={11} size={0.9} />
-    </g>
-  );
-}
-
-function Presents() {
-  return (
-    <g transform="translate(168 120)">
-      <g transform="rotate(-7 20 18)">
-        <rect x="0" y="8" width="38" height="29" rx="3" fill="#e25b52" stroke="#9d3738" />
-        <path d="M16 8h7v29h-7z" fill="#f6c85f" />
-        <rect x="-2" y="5" width="42" height="8" rx="2" fill="#f17a67" />
-        <path d="M19 5c-18 0-13-13-6-8 4 3 6 8 6 8Zm0 0c17 0 13-13 6-8-4 3-6 8-6 8Z" fill="none" stroke="#f6c85f" strokeWidth="3" />
-      </g>
-      <g transform="translate(32 14)">
-        <rect width="29" height="24" rx="3" fill="#398c70" stroke="#18543c" />
-        <path d="M12 0h6v24h-6z" fill="#ffe09a" />
-        <rect x="-2" y="-3" width="33" height="7" rx="2" fill="#58aa87" />
-      </g>
-    </g>
-  );
-}
-
-function Santa() {
-  return (
-    <g transform="translate(571 55)">
-      <path d="M7 34 Q9 2 35 5 Q54 6 60 26 L45 25Z" fill="#e6524b" stroke="#a52d37" strokeWidth="2" />
-      <circle cx="59" cy="27" r="7" fill="#fff5e8" />
-      <ellipse cx="30" cy="39" rx="20" ry="21" fill="#f5bf96" />
-      <path d="M10 39 Q4 56 19 62 Q30 74 43 61 Q56 51 49 39 Q44 51 37 48 Q30 56 22 48 Q15 50 10 39Z" fill="#fff5e8" />
-      <rect x="7" y="25" width="43" height="10" rx="5" fill="#fff5e8" />
-      <circle cx="22" cy="39" r="2" fill="#553635" /><circle cx="38" cy="39" r="2" fill="#553635" />
-      <circle cx="30" cy="45" r="4" fill="#e78d7c" />
-    </g>
-  );
+function DecorationIcon({ name }) {
+  const paths = {
+    tree: <><path d="m12 2-5 7h3l-6 8h16l-6-8h3z" /><path d="M12 17v4" /></>,
+    stars: <path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" />,
+    snow: <><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" /><path d="m9 4 3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m13 9-4 1 1 4M4 14l4 1-1 4m13-9-4-1 1-4" /></>,
+    santa: <><path d="M5 11c1-5 4-8 9-8 4 0 6 3 6 6-2-2-4-2-6-1" /><path d="M4 11h15v3H4zM6 14c0 5 3 7 6 7s6-2 6-7" /><circle cx="19" cy="10" r="2" /></>,
+    gifts: <><rect x="4" y="11" width="16" height="10" rx="1" /><path d="M3 7h18v4H3zM12 7v14M12 7c-6 0-7-5-4-5 2 0 4 5 4 5Zm0 0c6 0 7-5 4-5-2 0-4 5-4 5Z" /></>,
+  };
+  return <svg className="decoration-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
 function CardArtwork({ enabled }) {
   return (
     <>
-      {enabled.stars && (
-        <svg className="sky-art" viewBox="0 0 700 570" preserveAspectRatio="none" aria-hidden="true">
-          <Star x={76} y={78} size={1.05} /><Star x={125} y={126} size={0.5} />
-          <Star x={613} y={64} size={0.8} /><Star x={653} y={126} size={0.45} />
-          <Star x={52} y={264} size={0.42} /><Star x={637} y={278} size={0.55} />
-          {[[99,43],[155,72],[548,42],[581,111],[43,160],[669,210],[104,222],[590,245]].map(([x,y], i) =>
-            <circle key={i} cx={x} cy={y} r="2" fill="#ffe2a0" opacity=".8" />
-          )}
+      {enabled.stars && <div className="card-stars" aria-hidden="true">
+        <img src={artwork('star')} alt="" /><img src={artwork('star')} alt="" />
+      </div>}
+      {enabled.snow && <div className="snowfall" aria-hidden="true">
+        {Array.from({ length: 16 }, (_, i) => (
+          <img key={i} src={artwork('snowflake')} alt="" style={{
+            '--x': i % 2 ? `${87 + (i * 7) % 11}%` : `${2 + (i * 7) % 11}%`,
+            '--delay': `-${(i * .71) % 9}s`, '--duration': `${6 + i % 5}s`,
+            '--size': `${5 + i % 4 * 3}px`, '--blur': `${i % 4 === 0 ? 1 : 0}px`,
+            '--drift': `${-4 - i % 4 * 2}px`,
+          }} />
+        ))}
+      </div>}
+      <div className="card-scene" aria-hidden="true">
+        <svg className="ground-art" viewBox="0 0 700 130" preserveAspectRatio="none">
+          <defs><linearGradient id="snow-ground" x2="0" y2="1">
+            <stop stopColor="#f8fcff" /><stop offset="1" stopColor="#dce9f0" />
+          </linearGradient></defs>
+          <path d="M0 52 Q95 26 190 55 T380 55 T560 44 T700 48 V130 H0Z" fill="#c8dce5" />
+          <path d="M0 72 Q110 44 220 75 T440 70 T700 65 V130 H0Z" fill="url(#snow-ground)" />
+          <path d="M0 103 Q120 81 260 106 T520 99 T700 94 V130 H0Z" fill="#f6f9f8" />
         </svg>
-      )}
-      {enabled.santa && <svg className="sky-art" viewBox="0 0 700 570" preserveAspectRatio="none" aria-hidden="true"><Santa /></svg>}
-      {enabled.snow && (
-        <div className="snowfall" aria-hidden="true">
-          {Array.from({ length: 22 }, (_, i) => (
-            <span key={i} style={{ '--x': `${(i * 37 + 7) % 100}%`, '--delay': `-${(i * 0.71) % 9}s`, '--duration': `${6 + (i % 5)}s`, '--size': `${8 + (i % 4) * 3}px`, '--blur': `${i % 4 === 0 ? 1 : 0}px`, '--drift': `${-12 - (i % 5) * 8}px` }}>{i % 3 === 0 ? '❄' : '•'}</span>
-          ))}
-        </div>
-      )}
-      <svg className="ground-art" viewBox="0 0 700 190" aria-hidden="true">
-        <defs>
-          <linearGradient id="snow-shade" x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#f8fcff" />
-            <stop offset="1" stopColor="#dce9f0" />
-          </linearGradient>
-        </defs>
-        <path d="M0 130 Q90 103 175 130 T350 129 T520 120 T700 125 V190 H0Z" fill="#cce3eb" />
-        {enabled.tree && <Tree />}
-        {enabled.gifts && <Presents />}
-        <path d="M0 151 Q90 137 182 156 T365 153 T540 149 T700 142 V190 H0Z" fill="url(#snow-shade)" />
-        <path d="M0 171 Q110 149 235 173 T475 168 T700 165 V190 H0Z" fill="#fffaf0" />
-        <path d="M34 162 Q62 156 87 159 M280 166 Q310 160 339 163 M550 160 Q581 154 611 157" fill="none" stroke="#c2dce4" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+        {enabled.tree && <img className="scene-tree" src={artwork('tree')} alt="" />}
+        {enabled.gifts && <img className="scene-gift" src={artwork('gift')} alt="" />}
+        {enabled.santa && <img className="scene-santa" src={artwork('santa')} alt="" />}
+      </div>
     </>
   );
 }
@@ -199,16 +143,11 @@ function App() {
     <div className="app">
       <header className="site-header">
         <div className="header-inner">
-          <div className="brand"><span className="brand-icon"><GiftIcon /></span><span>Christmas Studio</span></div>
-          <span className="season-label">✦ &nbsp; Holiday edition</span>
+          <span className="brand-icon"><GiftIcon /></span>
+          <div><h1>Christmas Card Maker</h1><p>Create a personal Christmas greeting.</p></div>
         </div>
       </header>
       <main className="workspace">
-        <div className="intro">
-          <div className="eyebrow"><span /> HOLIDAY CREATIVE TOOLS</div>
-          <h1>Christmas Card Maker</h1>
-          <p>Create a festive greeting with a personal touch.</p>
-        </div>
         <div className="layout">
           <aside className="controls" aria-label="Card controls">
             <h2>Card settings</h2>
@@ -253,9 +192,9 @@ function App() {
             <section className="control-section">
               <h3>Decorations</h3>
               <div className="decoration-list">
-                {decorations.map(({ key, label, emoji }) => (
+                {decorations.map(({ key, label }) => (
                   <label className="decoration" key={key}>
-                    <span><span className="emoji" aria-hidden="true">{emoji}</span> {label}</span>
+                    <span><DecorationIcon name={key} />{label}</span>
                     <input className="switch" type="checkbox" checked={enabled[key]} onChange={e => setEnabled(prev => ({ ...prev, [key]: e.target.checked }))} />
                   </label>
                 ))}
@@ -263,15 +202,7 @@ function App() {
             </section>
           </aside>
           <section className="preview" aria-label="Live card preview">
-            <div className="preview-heading">
-              <h2>Card preview</h2>
-              <div className="preview-actions">
-                <span className="live"><i /> Live preview</span>
-                <button className="primary-button" type="button" onClick={downloadCard} disabled={downloading}>
-                  {downloading ? 'Downloading…' : 'Download Card'}
-                </button>
-              </div>
-            </div>
+            <div className="preview-heading"><h2>Card preview</h2></div>
             {downloadError && <p className="download-error" role="alert">{downloadError}</p>}
             <div className="preview-stage">
               <div className="card-rim" ref={cardRef}>
@@ -279,13 +210,21 @@ function App() {
                 <div className="card-frame" aria-hidden="true" />
                 <CardArtwork enabled={enabled} />
                 <div className="card-copy">
-                  <div className="card-kicker">✦ &nbsp; CHRISTMAS GREETINGS &nbsp; ✦</div>
+                  <div className="card-kicker">Christmas greetings</div>
                   {recipient && <p className="recipient">{recipient}</p>}
                   <h2 className="greeting">{message}</h2>
                   {sender && <p className="sender">With love, {sender}</p>}
                 </div>
+                {(enabled.tree || enabled.stars || enabled.snow || enabled.santa || enabled.gifts) && (
+                  <small className="art-credit">Art by OpenMoji · CC BY-SA 4.0</small>
+                )}
               </div>
               </div>
+            </div>
+            <div className="preview-actions">
+              <button className="primary-button" type="button" onClick={downloadCard} disabled={downloading}>
+                {downloading ? 'Downloading…' : 'Download Card'}
+              </button>
             </div>
           </section>
         </div>
